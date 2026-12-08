@@ -145,7 +145,7 @@ textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);bord
       </div>
     </section>
   </div>
-<p class="muted" style="text-align:center;margin-top:24px">เวอร์ชันหน้านี้: v14 · 7 ธ.ค. 2569 · นับเกมตอนจบเกม + แก้ผู้เล่นในคอร์ท</p>
+<p class="muted" style="text-align:center;margin-top:24px">เวอร์ชันหน้านี้: v15 · 8 ธ.ค. 2569 · แก้ผู้เล่นเลือกได้เฉพาะคนที่ติ๊กมา</p>
 </main>
 <dialog id="rndlg"><p style="margin-top:0">แก้ชื่อผู้เล่น</p><input type="text" id="rnin" style="width:100%" autocomplete="off"><p class="muted" id="rnmsg" role="status"></p><div class="row"><button class="primary" id="rnyes">บันทึก</button><button id="rnno">ยกเลิก</button></div></dialog>
 <dialog id="dlg"><p id="dmsg" style="margin-top:0"></p><div class="row"><button class="primary" id="dyes">ตกลง</button><button id="dno">ยกเลิก</button></div></dialog>
@@ -283,7 +283,7 @@ function addCounts(m,d){
 }
 function editorH(i){
   var s=S.slots[i],pl=playingIds().filter(function(id){return s.m.indexOf(id)<0});
-  var opts=S.players.filter(function(p){return pl.indexOf(p.id)<0}).sort(function(a,b){return a.name.localeCompare(b.name)});
+  var opts=S.players.filter(function(p){return pl.indexOf(p.id)<0&&(p.active||s.m.indexOf(p.id)>=0)}).sort(function(a,b){return a.name.localeCompare(b.name)});
   var h='<div class="court"><h3>คอร์ท '+(i+1)+' — แก้ผู้เล่น</h3><div class="muted" style="color:#fff">ทีม A</div>';
   [0,1,2,3].forEach(function(j){
     if(j===2)h+='<div class="muted" style="color:#fff;margin-top:8px">ทีม B</div>';
